@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { mockFetch, type ApiListResponse, type ApiDetailResponse, type Project, type ProjectDetail } from "@/lib/mockApi";
+import axios from "axios"
 
 function useClipboard() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -86,7 +87,13 @@ function ProjectsPanel() {
     setError(null);
     setLoading(true);
     try {
-      const res = (await mockFetch("/prod/api/v1/projects/list")) as ApiListResponse;
+      //const res = (await mockFetch("/prod/api/v1/projects/list")) as ApiListResponse;
+      const res = await axios.get('someUrlprod/api/v1/projects/list', {
+      headers: {
+        Authorization: 'Bearer someToken'
+      }
+    })
+    console.log(res)
       setProjects(res.data);
     } catch (e: any) {
       setError(e?.message ?? "Failed to load projects");
